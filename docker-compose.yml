@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: polimarket-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: polimarket
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./Backend
+      dockerfile: PoliMarket.API/Dockerfile
+    container_name: polimarket-api
+    ports:
+      - "5001:5001"
+    environment:
+      - DATABASE_CONNECTION_STRING=Server=mysql;Port=3306;Database=polimarket;User=root;Password=root123;
+      - ASPNETCORE_URLS=http://+:5001
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "PoliMarket API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/Productos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos"]
+        }
+      }
+    },
+    {
+      "name": "GET Product by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/P001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "P001"]
+        }
+      }
+    },
+    {
+      "name": "POST Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Producto de Prueba\",\n  \"descripcion\": \"Creado desde Postman\",\n  \"precio\": 9999,\n  \"categoria\": \"Test\",\n  \"stock\": 50,\n  \"stockMinimo\": 5,\n  \"stockMaximo\": 100,\n  \"unidadMedida\": \"Unidad\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/Productos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Arroz Diana Premium 500g (Actualizado)\",\n  \"descripcion\": \"Arroz blanco de alta calidad, grano largo - precio actualizado\",\n  \"precio\": 3800,\n  \"categoria\": \"Alimentos Básicos\",\n  \"stock\": 160,\n  \"stockMinimo\": 20,\n  \"stockMaximo\": 500,\n  \"unidadMedida\": \"Paquete\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/P001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "P001"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/P001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "P001"]
+        }
+      }
+    },
+    {
+      "name": "GET Categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/categories",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "categories"]
+        }
+      }
+    },
+    {
+      "name": "PATCH Update Price",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nuevoPrecio\": 9500,\n  \"usuarioResponsable\": \"admin\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/P002/price",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "P002", "price"]
+        }
+      }
+    },
+    {
+      "name": "GET Low Stock",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5001/api/Productos/low-stock",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "Productos", "low-stock"]
+        }
+      }
+    }
+  ]
+}
